@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naiss-logger"
+version = "0.1.0"
+description = "JSONL trace logger and Streamlit viewer for Terminal-Bench agent runs."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "NAISS Lab" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+viewer = [
+  "streamlit>=1.34",
+]
+agent = [
+  "httpx>=0.27",
+  "litellm>=1.40",
+  "terminal-bench",
+]
+all = [
+  "httpx>=0.27",
+  "litellm>=1.40",
+  "streamlit>=1.34",
+  "terminal-bench",
+]
+
+[project.scripts]
+naiss-view-log = "naiss_logger.streamlit_app:run_cli"
+naiss-find-logs = "naiss_logger.log_io:find_logs_cli"
+naiss-summarize-log = "naiss_logger.log_io:summarize_cli"
+naiss-capture-codex-json = "naiss_logger.codex.codex_json_capture:main"
+naiss-convert-codex-json = "naiss_logger.codex.codex_json_to_full_log:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+naiss_logger = ["codex/*.bash", "agents/*.j2"]

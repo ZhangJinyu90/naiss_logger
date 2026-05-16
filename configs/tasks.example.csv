@@ -1,0 +1,4 @@
+task_id,category,difficulty
+hello-world,file-operations,easy
+conda-env-conflict-resolution,debugging,medium
+openssl-selfsigned-cert,security,medium
