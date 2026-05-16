@@ -1,14 +1,15 @@
 # NAISS Terminal Agent Logger
 
-This repository packages the trace logger used for the Terminal-Bench agent runs. It gives other people two things:
+NAISS Terminal Agent Logger is a small toolkit for recording and visualizing
+Terminal-Bench-style agent runs. It gives users two things:
 
 1. A reusable `full_log.jsonl` format for step-by-step agent traces.
 2. A Streamlit viewer for inspecting each terminal state, agent explanation, command, shell output, tokens, and timing metadata.
 
-The repo supports both logger paths from the original experiments:
+The repo supports two common logging backends:
 
 - **API-key / OpenRouter / LiteLLM agents**: a Terminal-Bench agent calls a chat model, executes one command per step, and writes `agent-logs/full_log.jsonl` directly.
-- **Codex CLI / gptpro agents**: Codex CLI is run with `--json`; raw events are captured as `codex_events.jsonl` and converted into the same `full_log.jsonl` schema.
+- **Codex CLI agents**: Codex CLI is run with `--json`; raw events are captured as `codex_events.jsonl` and converted into the same `full_log.jsonl` schema.
 
 ## Quick Start: View An Existing Log
 
@@ -120,8 +121,8 @@ Useful docs:
 - [Server setup](docs/server_setup.md)
 - [Terminal-Bench usage](docs/terminal_bench_usage.md)
 - [Log schema](docs/log_schema.md)
-- [Notes for sharing with a professor](docs/share_with_professor.md)
-- [Publishing to GitHub](docs/publishing_to_github.md)
+- [How it works](docs/how_it_works.md)
+- [Troubleshooting](docs/troubleshooting.md)
 
 ## What The Logger Captures
 
@@ -133,4 +134,8 @@ Each run is a JSONL file with three row types:
 
 See [docs/log_schema.md](docs/log_schema.md) for the full schema.
 
+## Sharing Logs Safely
 
+The `.gitignore` excludes `logs/` and `.env` by default. Before sharing traces,
+check that they do not contain API keys, private prompts, credentials, hostnames,
+or other sensitive information from the task environment.
