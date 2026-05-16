@@ -133,6 +133,4 @@ Each run is a JSONL file with three row types:
 
 See [docs/log_schema.md](docs/log_schema.md) for the full schema.
 
-## Notes Before Publishing
 
-Before making the GitHub repository public, choose a license and remove any private logs or API keys. The `.gitignore` excludes `logs/` and `.env` by default, so large/private traces stay local unless you intentionally add them.
