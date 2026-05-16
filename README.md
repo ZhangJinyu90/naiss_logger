@@ -1,6 +1,6 @@
 # NAISS Terminal Agent Logger
 
-This repository packages the trace logger used for the Terminal-Bench agent runs in the NAISS experiments. It gives other people two things:
+This repository packages the trace logger used for the Terminal-Bench agent runs. It gives other people two things:
 
 1. A reusable `full_log.jsonl` format for step-by-step agent traces.
 2. A Streamlit viewer for inspecting each terminal state, agent explanation, command, shell output, tokens, and timing metadata.
