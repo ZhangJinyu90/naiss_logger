@@ -84,7 +84,7 @@ The Codex path writes:
 - `agent-logs/full_log.jsonl`: viewer-compatible normalized trace.
 - `agent-logs/bash_inner_command_timings.jsonl`: optional inner Bash simple-command timings when `inner_command_timing=true`.
 
-## Local vs Server
+## Settings
 
 On a local laptop, run Streamlit normally:
 
