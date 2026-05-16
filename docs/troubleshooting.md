@@ -5,7 +5,7 @@
 Use an absolute path and quote paths with spaces:
 
 ```bash
-naiss-view-log --path "/home/zhangjinyu90/Apr 11/.../agent-logs/full_log.jsonl"
+naiss-view-log --path "/path/to/your/run/.../agent-logs/full_log.jsonl"
 ```
 
 ## Streamlit starts but my browser cannot connect on the server

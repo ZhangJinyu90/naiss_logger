@@ -5,7 +5,8 @@ Use this path when you are working on your laptop or desktop and want to run the
 ## 1. Create an environment
 
 ```bash
-cd /home/zhangjinyu90/naiss_logger
+git clone https://github.com/<your-user-or-org>/naiss_logger.git
+cd naiss_logger
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[all]"
@@ -20,13 +21,14 @@ pip install -e ".[viewer]"
 ## 2. View an existing trace
 
 ```bash
-naiss-view-log --path "/absolute/path/to/agent-logs/full_log.jsonl"
+naiss-view-log --path examples/sample_full_log.jsonl
 ```
 
-For example:
+To view your own run, pass the `full_log.jsonl` generated under that run's
+`agent-logs` directory:
 
 ```bash
-naiss-view-log --path "/home/zhangjinyu90/Apr 11/tbench_research/logs/retry-three-v10-2026-04-23/conda-env-conflict-resolution/2026-04-23__02-47-01/conda-env-conflict-resolution/conda-env-conflict-resolution.1-of-1.2026-04-23__02-47-01/agent-logs/full_log.jsonl"
+naiss-view-log --path "/path/to/your/terminal-bench-run/.../agent-logs/full_log.jsonl"
 ```
 
 ## 3. Run a small API-key logger experiment
@@ -54,6 +56,6 @@ naiss-summarize-log "$(naiss-find-logs logs/local-hello-openrouter | head -n 1)"
 
 ## 5. Common local notes
 
-- Always quote paths containing spaces, such as `"/home/zhangjinyu90/Apr 11/..."`.
+- Always quote paths containing spaces, such as `"/path/with spaces/run/.../full_log.jsonl"`.
 - Keep `.env` and `logs/` private unless you intentionally publish a small sanitized example.
 - If Streamlit does not open automatically, visit `http://localhost:8501`.

@@ -5,7 +5,7 @@ This folder is ready to become a GitHub repository.
 ## 1. Initialize and commit
 
 ```bash
-cd /home/zhangjinyu90/naiss_logger
+cd /path/to/naiss_logger
 git init
 git add .
 git commit -m "Initial NAISS terminal agent logger"

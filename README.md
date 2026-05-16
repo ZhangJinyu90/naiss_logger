@@ -13,20 +13,26 @@ The repo supports both logger paths from the original experiments:
 ## Quick Start: View An Existing Log
 
 ```bash
-cd /home/zhangjinyu90/naiss_logger
+git clone https://github.com/<your-user-or-org>/naiss_logger.git
+cd naiss_logger
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[viewer]"
 
-naiss-view-log --path "/home/zhangjinyu90/Apr 11/tbench_research/logs/retry-three-v10-2026-04-23/conda-env-conflict-resolution/2026-04-23__02-47-01/conda-env-conflict-resolution/conda-env-conflict-resolution.1-of-1.2026-04-23__02-47-01/agent-logs/full_log.jsonl"
+naiss-view-log --path examples/sample_full_log.jsonl
 ```
 
-The viewer opens at `http://localhost:8501` by default. You can also upload a `.jsonl` file in the sidebar.
+The viewer opens at `http://localhost:8501` by default. You can also upload any
+`full_log.jsonl` file in the sidebar, or point to your own trace:
+
+```bash
+naiss-view-log --path "/path/to/your/terminal-bench-run/.../agent-logs/full_log.jsonl"
+```
 
 ## Quick Start: Run A New OpenRouter/API Logger
 
 ```bash
-cd /home/zhangjinyu90/naiss_logger
+cd /path/to/naiss_logger
 source .venv/bin/activate
 pip install -e ".[all]"
 
@@ -57,7 +63,7 @@ This path uses your host Codex login and passes it into the Terminal-Bench task 
 ```bash
 codex login
 
-cd /home/zhangjinyu90/naiss_logger
+cd /path/to/naiss_logger
 source .venv/bin/activate
 pip install -e ".[all]"
 
